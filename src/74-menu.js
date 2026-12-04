@@ -113,7 +113,7 @@ const MENU = (() => {
     text('烽', x, y, '#f3dcb0', { shadow: '#000' }, k); text('燧', x, y + step, '#f3dcb0', { shadow: '#000' }, k);
     const gw = tw('烽', k), sx = x + gw + 5 * s, sw = tw('戍', s) + 6 * s, sh = LH * 2 + 6 * s;
     box(sx, y + 2 * s, sw, sh, K.zhu); box(sx + s, y + 3 * s, sw - 2 * s, sh - 2 * s, '#a92f1e');
-    text('戍', sx + sw / 2, y + 4 * s, '#f6e7d0', { align: 'c' }); text('边', sx + sw / 2, y + 4 * s + LH + s, '#f6e7d0', { align: 'c' });
+    text('守', sx + sw / 2, y + 4 * s, '#f6e7d0', { align: 'c' }); text('城', sx + sw / 2, y + 4 * s + LH + s, '#f6e7d0', { align: 'c' });
     const sub = '守十关烽火'; let yy = y + sh + 8 * s;
     for (const ch of sub) { text(ch, sx + sw / 2, yy, K.dim, { align: 'c' }); yy += LH; }
     return { w: sx + sw - x, h: Math.max(step * 2, yy - y) };
