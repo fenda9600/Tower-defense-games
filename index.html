@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>烽燧 · Cinderwatch</title>
+<title>烽燧守城</title>
 <meta name="description" content="烽燧：单个 HTML 文件里的自动对战 3D 等轴测塔防，边关烽火对阵幽冥妖军。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
@@ -7867,7 +7867,7 @@ const UI = (() => {
     if (hot !== U.hotBtn && hot) sfx('uiHover', CAM.x, CAM.z, .5);
     U.hotBtn = hot;
     if (U.armed && U.inside && G.phase === 'play') { const l = TOWER[U.armed].name + '：点击塔基', w = tw(l) + pad * 2; const xx = clamp(U.mx + 10 * s, 2 * s, W - w - 2 * s), yy = clamp(U.my + 10 * s, 2 * s, H - LH - pad * 2); plate(xx, yy, w, LH + pad * 2 - s, { bd: COLR.bdHi }); text(l, xx + pad, yy + pad - s, COLR.tx); }
-    if (U.titleT < 7 && !U.menu) { const a = sat(Math.min((U.titleT - .4) * 1.5, (6.6 - U.titleT) * 1.2)); if (a > 0) { const sc = s * 2, t1 = '烽燧', t2 = stageLabel(G.level) + ' ' + G.B.bio.name + ' · 军师代守，随时可接管', w = Math.max(PX.measure(t1, sc) * sc, tw(t2)) + pad * 4, h = PX.LINE * sc + LH + pad * 2 + 2 * s, yy = H - h - 22 * s; c.globalAlpha = a; plate(Math.round(W / 2 - w / 2), yy, w, h); PX.text(c, t1, W / 2, yy + pad, sc, '#ffd9a8', { align: 'c' }); text(t2, W / 2, yy + pad + PX.LINE * sc + s, COLR.dim, { align: 'c' }); c.globalAlpha = 1; } }
+    if (U.titleT < 7 && !U.menu) { const a = sat(Math.min((U.titleT - .4) * 1.5, (6.6 - U.titleT) * 1.2)); if (a > 0) { const sc = s * 2, t1 = '烽燧守城', t2 = stageLabel(G.level) + ' ' + G.B.bio.name + ' · 军师代守，随时可接管', w = Math.max(PX.measure(t1, sc) * sc, tw(t2)) + pad * 4, h = PX.LINE * sc + LH + pad * 2 + 2 * s, yy = H - h - 22 * s; c.globalAlpha = a; plate(Math.round(W / 2 - w / 2), yy, w, h); PX.text(c, t1, W / 2, yy + pad, sc, '#ffd9a8', { align: 'c' }); text(t2, W / 2, yy + pad + PX.LINE * sc + s, COLR.dim, { align: 'c' }); c.globalAlpha = 1; } }
     if (HASH.fps) { text(R.fpsText || '', 6 * s, H - 30 * s, COLR.ok, { outline: COLR.dark }); }
   }
   U.init = initUI; U.update = update; U.draw = draw;
@@ -8052,7 +8052,7 @@ const MENU = (() => {
     text('烽', x, y, '#f3dcb0', { shadow: '#000' }, k); text('燧', x, y + step, '#f3dcb0', { shadow: '#000' }, k);
     const gw = tw('烽', k), sx = x + gw + 5 * s, sw = tw('戍', s) + 6 * s, sh = LH * 2 + 6 * s;
     box(sx, y + 2 * s, sw, sh, K.zhu); box(sx + s, y + 3 * s, sw - 2 * s, sh - 2 * s, '#a92f1e');
-    text('戍', sx + sw / 2, y + 4 * s, '#f6e7d0', { align: 'c' }); text('边', sx + sw / 2, y + 4 * s + LH + s, '#f6e7d0', { align: 'c' });
+    text('守', sx + sw / 2, y + 4 * s, '#f6e7d0', { align: 'c' }); text('城', sx + sw / 2, y + 4 * s + LH + s, '#f6e7d0', { align: 'c' });
     const sub = '守十关烽火'; let yy = y + sh + 8 * s;
     for (const ch of sub) { text(ch, sx + sw / 2, yy, K.dim, { align: 'c' }); yy += LH; }
     return { w: sx + sw - x, h: Math.max(step * 2, yy - y) };
